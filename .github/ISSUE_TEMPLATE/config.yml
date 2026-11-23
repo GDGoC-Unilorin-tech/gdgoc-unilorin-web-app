@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/GDGoC-Unilorin-tech/gdgoc-unilorin-web/blob/main/CONTRIBUTING.md
+    about: Read the setup, workflow, and code style guidance before contributing.
+  - name: Project README
+    url: https://github.com/GDGoC-Unilorin-tech/gdgoc-unilorin-web#readme
+    about: Learn about the project scope, requirements, and current status.

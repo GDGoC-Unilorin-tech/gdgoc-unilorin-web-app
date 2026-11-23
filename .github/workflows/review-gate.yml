@@ -1,0 +1,72 @@
+name: Review gate
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+  pull_request_review:
+    types:
+      - submitted
+      - edited
+      - dismissed
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  required-review:
+    name: Required reviewer approval
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for an approval from an allowed reviewer
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // Required reviewers: Dev Timmy (@SirMartel22) and repository
+            // maintainers. Add additional GitHub usernames here.
+            const requiredReviewers = ["SirMartel22"];
+            const allowedAssociations = ["OWNER", "MEMBER", "COLLABORATOR"];
+            const requiredLogins = requiredReviewers.map((login) =>
+              login.toLowerCase(),
+            );
+
+            const { owner, repo } = context.repo;
+            const pull_number = context.payload.pull_request.number;
+
+            const reviews = await github.paginate(github.rest.pulls.listReviews, {
+              owner,
+              repo,
+              pull_number,
+              per_page: 100,
+            });
+
+            // Use each reviewer's latest state so a later comment or dismissal
+            // invalidates an earlier approval.
+            const latestByUser = new Map();
+            for (const review of reviews) {
+              if (!review.user) continue;
+              latestByUser.set(review.user.login, review);
+            }
+
+            const approval = [...latestByUser.values()].find((review) => {
+              const login = review.user.login.toLowerCase();
+              return (
+                review.state === "APPROVED" &&
+                (requiredLogins.includes(login) ||
+                  allowedAssociations.includes(review.author_association))
+              );
+            });
+
+            if (!approval) {
+              core.setFailed(
+                "This pull request needs an approving review from Dev Timmy (@SirMartel22) or a repository maintainer before it can be merged.",
+              );
+              return;
+            }
+
+            core.info(`Approved by @${approval.user.login}.`);

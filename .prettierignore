@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/out
+**/build
+**/dist
+coverage
+*.md
+**/tsconfig.json
+pnpm-lock.yaml
+next-env.d.ts
