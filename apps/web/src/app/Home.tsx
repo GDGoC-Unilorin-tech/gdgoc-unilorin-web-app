@@ -26,14 +26,14 @@ import { voicesData } from "../data/voices";
 import { CTABanner } from "../components/sections/CTABanner";
 import { ctaData } from "../data/cta";
 import { Footer } from "../components/layout/Footer";
-import { FloatingSocialLinks } from "../components/layout/FloatingSocialLinks";
+import { InitialImageLoader } from "../components/layout/InitialImageLoader";
 import { footerData } from "../data/footer";
 
 export function Home() {
   return (
     <>
+      <InitialImageLoader />
       <Navbar logoSrc={logoSrc} links={navLinks} cta={navCta} />
-      <FloatingSocialLinks />
       <main id="main-content">
         <Hero
           title={heroTitle}
