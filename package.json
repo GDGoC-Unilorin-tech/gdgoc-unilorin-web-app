@@ -5,13 +5,13 @@
   "description": "GDGoC Unilorin media archive website",
   "main": "index.js",
   "scripts": {
-    "dev": "node init && pnpm -r --parallel --if-present run dev",
+    "dev": "pnpm -r --parallel --if-present run dev",
     "lint": "pnpm -r --if-present run lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r --if-present run typecheck",
     "test": "pnpm -r --if-present run test",
-    "build": "node init && pnpm -r --if-present run build",
+    "build": "pnpm -r --if-present run build",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "keywords": [],
