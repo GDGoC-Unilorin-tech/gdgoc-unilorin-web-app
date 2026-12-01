@@ -43,7 +43,7 @@ export function CommunityImpact({
 
     const timer = window.setInterval(() => {
       setPosition((current) => current + 1);
-    }, 15_000);
+    }, 10_000);
 
     return () => window.clearInterval(timer);
   }, [stats.length]);

@@ -56,7 +56,7 @@ export function FanCarousel<T>({
       onPointerDown={swipe.onPointerDown}
       onPointerUp={swipe.onPointerUp}
       onPointerCancel={swipe.onPointerCancel}
-      className={`relative w-full touch-pan-y overflow-x-clip overflow-y-visible [--cw:min(78vw,320px)] [--cu:calc(var(--cw)/416)] [--pitch-ratio:0.92] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] min-[640px]:[--cw:clamp(250px,36vw,340px)] min-[640px]:[--pitch-ratio:1.08] lg:[--cw:clamp(240px,23vw,420px)] lg:[--pitch-ratio:1.2] ${className}`}
+      className={`relative w-full touch-pan-y overflow-x-clip overflow-y-visible [--cw:min(78vw,320px)] [--cu:calc(var(--cw)/416)] [--pitch-ratio:0.92] [--center-card-lift:0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] min-[640px]:[--cw:clamp(250px,36vw,340px)] min-[640px]:[--pitch-ratio:1.08] lg:[--cw:clamp(240px,23vw,420px)] lg:[--pitch-ratio:1.2] lg:[--center-card-lift:12] ${className}`}
       style={rootStyle}
     >
       {items.length > 0
@@ -77,7 +77,11 @@ export function FanCarousel<T>({
             const itemKey = getKey(item);
             const distance = Math.abs(offset);
 
-            const cardStyle: CSSProperties & { "--d": number } = {
+            const cardStyle: CSSProperties & {
+              "--center-card": number;
+              "--d": number;
+            } = {
+              "--center-card": Math.abs(offset) <= 1 ? 1 : 0,
               "--d": offset,
               position: "absolute",
               left: "50%",
@@ -85,7 +89,7 @@ export function FanCarousel<T>({
               width: "var(--cw)",
               marginLeft: "calc(var(--cw) / -2)",
               transform:
-                "translateX(calc(var(--d) * var(--cw) * var(--pitch-ratio))) translateY(calc(var(--d) * var(--d) * var(--arc) * var(--cu))) rotate(calc(var(--d) * var(--tilt) * 1deg))",
+                "translateX(calc(var(--d) * var(--cw) * var(--pitch-ratio))) translateY(calc((var(--d) * var(--d) * var(--arc) - var(--center-card) * var(--center-card-lift)) * var(--cu))) rotate(calc(var(--d) * var(--tilt) * 1deg))",
               zIndex: 10 - distance,
               opacity: distance >= 3 ? 0 : 1,
               pointerEvents: distance >= 3 ? "none" : "auto",

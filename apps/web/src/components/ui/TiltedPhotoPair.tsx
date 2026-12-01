@@ -36,7 +36,7 @@ export function TiltedPhotoPair({
 
   return (
     <figure
-      className={`group/pair relative aspect-[6/5] w-full max-w-[480px] overflow-hidden ${className}`}
+      className={`group/pair relative aspect-[7/5] w-full max-w-[480px] overflow-hidden ${className}`}
     >
       <div
         aria-hidden="true"
@@ -50,11 +50,11 @@ export function TiltedPhotoPair({
         return (
           <div
             key={image.src}
-            className="absolute left-[4%] top-[12%] h-[82%] w-[66%]"
+            className="absolute left-[4%] top-[12%] h-[82%] w-[60%]"
             style={{
               zIndex: isFront ? 20 : 10,
               transform: isFront
-                ? "translate(65.15%, 4.88%) rotate(4deg)"
+                ? "translate(55%, 4.88%) rotate(4deg)"
                 : "rotate(-6deg) scaleX(0.94)",
               transition: prefersReducedMotion
                 ? "none"
