@@ -1,0 +1,57 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { mediaRoutes, mediaTabs } from "../../lib/media/routes";
+import { Container } from "../ui/Container";
+import { MediaBrowser } from "./MediaBrowser";
+import { MediaBrowserView, type MediaBrowserProps } from "./MediaBrowserView";
+
+type MediaPageProps = MediaBrowserProps & {
+  title: string;
+  description: string;
+};
+
+export function MediaPage({ title, description, ...browser }: MediaPageProps) {
+  return (
+    <Container as="main" id="main-content" className="pb-16 pt-6">
+      <nav aria-label="Breadcrumb" className="font-mono text-xs">
+        <Link href={mediaRoutes.home} className="text-google-blue">
+          Home
+        </Link>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page" className="text-neutral-600">
+          {title}
+        </span>
+      </nav>
+
+      <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+        {title}
+      </h1>
+      <p className="mt-3 text-xs text-neutral-600 sm:text-sm">{description}</p>
+
+      <nav aria-label="Media type" className="mb-8 mt-6">
+        <ul className="inline-flex gap-1 rounded-full border border-black/10 p-1 text-sm font-medium">
+          {mediaTabs.map((tab) => {
+            const active = tab.href === browser.basePath;
+            return (
+              <li key={tab.href}>
+                <Link
+                  href={tab.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`block rounded-full px-5 py-1.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-google-blue ${
+                    active ? "bg-ink text-white" : "text-ink hover:bg-black/5"
+                  }`}
+                >
+                  {tab.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <Suspense fallback={<MediaBrowserView {...browser} selection={{}} />}>
+        <MediaBrowser {...browser} />
+      </Suspense>
+    </Container>
+  );
+}
