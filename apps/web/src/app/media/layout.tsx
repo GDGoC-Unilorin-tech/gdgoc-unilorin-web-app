@@ -7,11 +7,10 @@ import { mediaRoutes } from "../../lib/media/routes";
 /** The home page links are "#section"; from here they must go to "/#section". */
 const toHome = (href: string) => (href.startsWith("#") ? `/${href}` : href);
 
-const mediaNavLinks = navLinks.map((link) =>
-  link.comingSoon
-    ? { label: link.label, href: mediaRoutes.images }
-    : { ...link, href: toHome(link.href) },
-);
+const mediaNavLinks = navLinks.map((link) => ({
+  ...link,
+  href: toHome(link.href),
+}));
 
 const mediaFooter = {
   ...footerData,
@@ -24,7 +23,12 @@ const mediaFooter = {
 export default function MediaLayout({ children }: LayoutProps<"/media">) {
   return (
     <>
-      <Navbar logoSrc={logoSrc} links={mediaNavLinks} cta={navCta} />
+      <Navbar
+        logoSrc={logoSrc}
+        homeHref={mediaRoutes.home}
+        links={mediaNavLinks}
+        cta={navCta}
+      />
       {children}
       <Footer {...mediaFooter} />
     </>
