@@ -10,6 +10,8 @@ type MediaBase = {
   year: number;
   /** Thumbnail or photo URL. A coloured placeholder is shown when missing. */
   src?: string;
+  /** Larger version of `src`, used when the photo is opened. */
+  fullSrc?: string;
   /** Where the media opens, for example its Google Drive link. */
   href?: string;
 };
@@ -17,13 +19,15 @@ type MediaBase = {
 export type ImageItem = MediaBase & {
   kind: "image";
   alt: string;
-  width: number;
-  height: number;
+  /** Unknown for files from the API; the photo then keeps its own shape. */
+  width?: number;
+  height?: number;
 };
 
 export type VideoItem = MediaBase & {
   kind: "video";
-  durationSeconds: number;
+  /** Unknown for files from the API; the badge is then hidden. */
+  durationSeconds?: number;
 };
 
 export type MediaItem = ImageItem | VideoItem;

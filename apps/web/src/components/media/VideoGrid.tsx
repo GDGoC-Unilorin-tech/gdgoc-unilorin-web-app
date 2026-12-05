@@ -16,10 +16,12 @@ export function VideoGrid({ items }: { items: VideoItem[] }) {
                 tone={index}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               />
-              <span className="absolute right-3 top-3 rounded-full bg-white px-2.5 py-0.5 font-mono text-xs text-ink">
-                <span className="sr-only">Duration </span>
-                {formatDuration(item.durationSeconds)}
-              </span>
+              {item.durationSeconds !== undefined && (
+                <span className="absolute right-3 top-3 rounded-full bg-white px-2.5 py-0.5 font-mono text-xs text-ink">
+                  <span className="sr-only">Duration </span>
+                  {formatDuration(item.durationSeconds)}
+                </span>
+              )}
               <span
                 aria-hidden="true"
                 className="absolute bottom-3 right-3 flex size-10 items-center justify-center rounded-full bg-google-yellow text-ink"

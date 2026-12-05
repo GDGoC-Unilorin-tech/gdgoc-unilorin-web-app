@@ -8,9 +8,16 @@ import { MediaBrowserView, type MediaBrowserProps } from "./MediaBrowserView";
 type MediaPageProps = MediaBrowserProps & {
   title: string;
   description: string;
+  /** True when the API could not be reached. */
+  unavailable?: boolean;
 };
 
-export function MediaPage({ title, description, ...browser }: MediaPageProps) {
+export function MediaPage({
+  title,
+  description,
+  unavailable = false,
+  ...browser
+}: MediaPageProps) {
   return (
     <Container as="main" id="main-content" className="pb-16 pt-6">
       <nav aria-label="Breadcrumb" className="font-mono text-xs">
@@ -49,9 +56,24 @@ export function MediaPage({ title, description, ...browser }: MediaPageProps) {
         </ul>
       </nav>
 
-      <Suspense fallback={<MediaBrowserView {...browser} selection={{}} />}>
-        <MediaBrowser {...browser} />
-      </Suspense>
+      {browser.items.length === 0 ? (
+        <div className="rounded-2xl bg-neutral-100 px-6 py-12 text-center">
+          <p className="font-heading font-bold text-ink">
+            {unavailable
+              ? `${title} could not be loaded right now.`
+              : `No ${title.toLowerCase()} have been added yet.`}
+          </p>
+          {unavailable && (
+            <p className="mt-2 text-xs text-neutral-600">
+              Please try again in a minute.
+            </p>
+          )}
+        </div>
+      ) : (
+        <Suspense fallback={<MediaBrowserView {...browser} selection={{}} />}>
+          <MediaBrowser {...browser} />
+        </Suspense>
+      )}
     </Container>
   );
 }

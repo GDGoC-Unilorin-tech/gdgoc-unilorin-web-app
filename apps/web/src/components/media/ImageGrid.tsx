@@ -11,7 +11,9 @@ export function ImageGrid({ items }: { items: ImageItem[] }) {
 
   // Only photos with a file can open in the lightbox.
   const gallery = items.flatMap((item) =>
-    item.src ? [{ id: item.id, src: item.src, alt: item.alt }] : [],
+    item.src
+      ? [{ id: item.id, src: item.fullSrc ?? item.src, alt: item.alt }]
+      : [],
   );
 
   const openAt = (id: string) => {
@@ -25,7 +27,18 @@ export function ImageGrid({ items }: { items: ImageItem[] }) {
     <>
       <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
         {items.map((item, index) => {
-          const tile = (
+          const sized = item.width !== undefined && item.height !== undefined;
+          // Without a known size the photo sets its own height in the column.
+          const tile = !sized ? (
+            <img
+              src={item.src}
+              alt={item.alt}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="block h-auto min-h-24 w-full bg-neutral-100"
+            />
+          ) : (
             <>
               <span
                 className="block"
