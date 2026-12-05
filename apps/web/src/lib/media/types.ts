@@ -28,6 +28,8 @@ export type VideoItem = MediaBase & {
   kind: "video";
   /** Unknown for files from the API; the badge is then hidden. */
   durationSeconds?: number;
+  /** Player address for an iframe. With it the video plays in a popup. */
+  embedUrl?: string;
 };
 
 export type MediaItem = ImageItem | VideoItem;

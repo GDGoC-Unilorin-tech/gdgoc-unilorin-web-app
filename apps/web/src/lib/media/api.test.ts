@@ -102,6 +102,7 @@ describe("toMediaItems", () => {
     expect(videos[0]).toMatchObject({
       id: "file-2",
       title: "recap",
+      embedUrl: "https://drive.google.com/file/d/file-1/preview",
       href: "https://drive.google.com/file/d/file-1/view",
     });
     expect(videos[0].durationSeconds).toBeUndefined();

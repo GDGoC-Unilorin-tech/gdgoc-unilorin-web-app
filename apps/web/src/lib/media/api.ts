@@ -90,6 +90,7 @@ export function toMediaItems(
         ...base,
         kind: "video",
         src: resizeThumbnail(file.thumbnailUrl, 800),
+        embedUrl: file.previewUrl,
       });
     }
   }
