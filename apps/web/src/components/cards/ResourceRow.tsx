@@ -27,7 +27,7 @@ export function ResourceRow({
           as="span"
           size="xs"
           aria-hidden="true"
-          className="leading-none text-[#767676] max-[639px]:hidden"
+          className="leading-none text-neutral-700 max-[639px]:hidden"
           style={{ fontSize: 9, lineHeight: 1 }}
         >
           {String(index + 1).padStart(2, "0")}
@@ -52,7 +52,7 @@ export function ResourceRow({
           <MonoText
             as="p"
             size="xs"
-            className="m-0 uppercase tracking-[0.06em] text-[#5F6368]"
+            className="m-0 uppercase tracking-[0.06em] text-neutral-700"
             style={{ fontSize: 11, lineHeight: "14px" }}
           >
             {label}
@@ -73,7 +73,7 @@ export function ResourceRow({
               ) : null}
             </a>
           </h3>
-          <p className="mt-1.5 font-mono text-xs leading-[18px] text-[#5F6368]">
+          <p className="mt-1.5 font-mono text-xs leading-[18px] text-neutral-700">
             {description}
           </p>
         </div>

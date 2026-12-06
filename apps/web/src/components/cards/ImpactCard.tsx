@@ -28,7 +28,7 @@ export function ImpactCard(props: ImpactCardProps) {
       <div className="flex h-full flex-col transition-transform duration-200 group-hover:[transform:translateY(calc(-6*var(--cu)))] motion-reduce:transition-none motion-reduce:group-hover:[transform:none]">
         <ImpactVisual {...visualProps} />
         <h3
-          className="mt-[calc(24*var(--cu))] font-heading font-medium leading-[1.25] tracking-[-0.01em] text-[#111111] text-balance"
+          className="mt-[calc(24*var(--cu))] font-heading font-medium leading-[1.25] tracking-[-0.01em] text-ink text-balance"
           style={{ fontSize: "calc(26 * var(--cu))" }}
         >
           {text}

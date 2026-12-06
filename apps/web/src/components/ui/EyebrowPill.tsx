@@ -23,10 +23,7 @@ export function EyebrowPill({
           ))}
         </span>
       ) : null}
-      <p
-        id={id}
-        className="m-0 font-mono text-[15px] font-medium text-[#111111]"
-      >
+      <p id={id} className="m-0 font-mono text-[15px] font-medium text-ink">
         {label}
       </p>
     </div>

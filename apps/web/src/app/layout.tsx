@@ -24,13 +24,32 @@ export const metadata: Metadata = {
   description: "Google Developer Groups on Campus, University of Ilorin",
 };
 
+const themeBootstrap = `(() => {
+  let savedTheme = null;
+
+  try {
+    savedTheme = localStorage.getItem("gdgoc-theme");
+  } catch (error) {
+    console.error("Unable to read the saved theme preference.", error);
+  }
+
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.classList.toggle(
+    "dark",
+    savedTheme === "dark" || (savedTheme !== "light" && prefersDark),
+  );
+})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
       <body
         className={`${outfit.variable} ${lilitaOne.variable} ${ibmPlexMono.variable} font-sans`}
       >
