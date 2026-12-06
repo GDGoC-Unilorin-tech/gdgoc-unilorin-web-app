@@ -16,6 +16,8 @@ import { Container } from "../ui/Container";
 
 export interface NavbarProps {
   logoSrc?: string;
+  /** Where the logo goes. Pages other than the home page pass "/". */
+  homeHref?: string;
   links?: NavLink[];
   cta?: CallToAction;
   className?: string;
@@ -23,6 +25,7 @@ export interface NavbarProps {
 
 export function Navbar({
   logoSrc = defaultLogoSrc,
+  homeHref = "#top",
   links = navLinks,
   cta = navCta,
   className = "",
@@ -85,7 +88,7 @@ export function Navbar({
       >
         <Container className="grid min-h-20 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 md:grid-cols-[1fr_auto_1fr] md:gap-0">
           <a
-            href="#top"
+            href={homeHref}
             className="justify-self-start rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-google-blue"
           >
             <Image
