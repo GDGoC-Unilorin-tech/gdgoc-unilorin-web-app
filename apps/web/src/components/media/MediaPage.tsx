@@ -25,6 +25,10 @@ export function MediaPage({
           Home
         </Link>
         <span aria-hidden="true"> / </span>
+        <Link href={mediaRoutes.archive} className="text-google-blue">
+          Media
+        </Link>
+        <span aria-hidden="true"> / </span>
         <span aria-current="page" className="text-neutral-600">
           {title}
         </span>
