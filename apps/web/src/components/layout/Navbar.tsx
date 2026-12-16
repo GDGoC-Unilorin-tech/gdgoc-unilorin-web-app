@@ -5,14 +5,32 @@ import {
   useId,
   useRef,
   useState,
+  useSyncExternalStore,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import Image from "next/image";
 import { navCta, navLinks, logoSrc as defaultLogoSrc } from "../../data/nav";
 import type { CallToAction, NavLink } from "../../types";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
+
+function subscribeToTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  return () => observer.disconnect();
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
 
 export interface NavbarProps {
   logoSrc?: string;
@@ -32,6 +50,11 @@ export function Navbar({
 }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
+  const isDarkMode = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
   const mobileMenuId = useId();
   const mediaArchiveTitleId = useId();
   const [isMediaArchiveOpen, setIsMediaArchiveOpen] = useState(false);
@@ -57,6 +80,17 @@ export function Navbar({
   }, [isMenuOpen]);
 
   const closeMenu = () => setIsMenuOpen(false);
+  const toggleTheme = () => {
+    const nextIsDarkMode = !isDarkMode;
+    document.documentElement.classList.toggle("dark", nextIsDarkMode);
+
+    try {
+      localStorage.setItem("gdgoc-theme", nextIsDarkMode ? "dark" : "light");
+    } catch (error) {
+      console.error("Unable to save the theme preference.", error);
+    }
+  };
+
   const handleNavLinkClick = (
     event: ReactMouseEvent<HTMLAnchorElement>,
     link: NavLink,
@@ -118,6 +152,19 @@ export function Navbar({
           </nav>
 
           <div className="flex items-center gap-1 justify-self-end md:col-start-3 md:gap-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
+              title={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
+              className="theme-toggle inline-flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-google-blue sm:size-11"
+            >
+              {isDarkMode ? (
+                <Sun aria-hidden="true" size={20} />
+              ) : (
+                <Moon aria-hidden="true" size={20} />
+              )}
+            </button>
             <Button
               href={cta.href}
               className="!min-h-8 !px-1.5 !py-1.5 !text-[9px] min-[360px]:!px-2 min-[360px]:!text-[10px] sm:!min-h-11 sm:!px-4 sm:!py-3 sm:!text-sm md:!px-6"

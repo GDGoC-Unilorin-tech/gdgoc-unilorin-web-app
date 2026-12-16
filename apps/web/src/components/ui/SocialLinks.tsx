@@ -39,7 +39,7 @@ export function SocialLinks({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`GDGOC Unilorin on ${name}`}
-          className={`grid place-items-center bg-white text-[#202124] shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-google-blue ${
+          className={`grid place-items-center bg-white text-ink shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-google-blue ${
             isRail ? "size-11 rounded-xl" : "size-16 rounded-2xl"
           }`}
         >

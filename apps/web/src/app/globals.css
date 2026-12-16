@@ -4,10 +4,24 @@
 
 :root {
   color-scheme: light;
+  --page-background: #ffffff;
+  --surface-background: #ffffff;
+  --primary-text: #111111;
+  --secondary-text: #5f6368;
+  --surface-border: rgba(17, 17, 17, 0.16);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark {
+  color-scheme: dark;
+  --page-background: #111317;
+  --surface-background: #1b1e23;
+  --primary-text: #f1f3f4;
+  --secondary-text: #bdc1c6;
+  --surface-border: rgba(241, 243, 244, 0.2);
 }
 
 html {
@@ -17,9 +31,52 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: #ffffff;
-  color: #111111;
+  background: var(--page-background);
+  color: var(--primary-text);
   font-family: "Google Sans", Outfit, sans-serif;
+}
+
+html.dark .bg-white {
+  background-color: var(--surface-background);
+}
+
+html.dark .bg-blush,
+html.dark .bg-cream,
+html.dark [class~="bg-[#E8EAED]"] {
+  background-color: #24282e;
+}
+
+html.dark .text-ink {
+  color: var(--primary-text);
+}
+
+html.dark [class~="text-ink/80"],
+html.dark [class~="text-ink/85"],
+html.dark [class~="text-ink/90"] {
+  color: var(--primary-text);
+}
+
+html.dark .text-neutral-700,
+html.dark [class~="text-[#3C4043]"],
+html.dark [class~="text-[#5F6368]"],
+html.dark [class~="text-[#4A4A4A]"],
+html.dark [class~="text-[#3C3C3C]"] {
+  color: var(--secondary-text);
+}
+
+html.dark [class*="border-[rgba(17,17,17"] {
+  border-color: var(--surface-border);
+}
+
+html.dark .theme-toggle:hover {
+  background-color: rgba(241, 243, 244, 0.1);
+}
+
+html.dark .theme-light-card,
+html.dark .theme-light-card .text-ink,
+html.dark .theme-light-card .text-neutral-700,
+html.dark .theme-light-card [class*="text-ink/"] {
+  color: #111111;
 }
 
 p {

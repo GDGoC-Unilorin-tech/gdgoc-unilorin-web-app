@@ -31,7 +31,7 @@ export function TrackCard({
       className={`group relative aspect-[371/330] min-h-[280px] w-full rounded-[28px] max-[639px]:min-h-[260px] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink has-[:focus-visible]:ring-offset-2 ${interactionClass}`}
     >
       <div
-        className={`absolute inset-0 flex flex-col rounded-[28px] border border-ink p-5 text-ink ${className}`}
+        className={`theme-light-card absolute inset-0 flex flex-col rounded-[28px] border border-ink p-5 text-ink ${className}`}
         style={{ backgroundColor: color }}
       >
         <span

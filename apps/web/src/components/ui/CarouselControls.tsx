@@ -22,7 +22,7 @@ export function CarouselControls({
         type="button"
         aria-label={prevLabel}
         onClick={onPrev}
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[rgba(17,17,17,0.12)] bg-white text-[#111111] transition-colors hover:bg-[#F1F3F4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[rgba(17,17,17,0.12)] bg-white text-ink transition-colors hover:bg-[#F1F3F4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         <ArrowLeft aria-hidden="true" focusable="false" size={20} />
       </button>
@@ -46,7 +46,7 @@ export function CarouselControls({
         type="button"
         aria-label={nextLabel}
         onClick={onNext}
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[rgba(17,17,17,0.12)] bg-white text-[#111111] transition-colors hover:bg-[#F1F3F4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[rgba(17,17,17,0.12)] bg-white text-ink transition-colors hover:bg-[#F1F3F4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         <ArrowRight aria-hidden="true" focusable="false" size={20} />
       </button>

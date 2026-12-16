@@ -19,14 +19,17 @@ An archive record has a title/event name, date, category (`Event`, `Podcast`, or
 
 ## Technology
 
-- Next.js for the website and backend endpoints.
+- Next.js for the website and Express for the API.
 - Google Sheets for archive records.
 - Google Drive for media files.
 - Google API credentials kept on the server; the browser must never receive service credentials.
 
 ## Current implementation status
 
-The repository is an early-stage Next.js application. The README describes the agreed product scope; it does not imply that every archive feature is already implemented. Update this section as project work is integrated and verified.
+The repository has a Next.js website and a separate Express API. The media
+archive pages read entries and Drive media through the API when configured;
+sample media is shown when no API URL is set. Not all features in the agreed
+product scope, including the admin interface, are implemented yet.
 
 ## Getting started
 
@@ -43,14 +46,36 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). For a production build, run:
+Before running both apps locally, copy `apps/api/.env.example` to
+`apps/api/.env` and configure the Google service-account and spreadsheet
+values. Create `apps/web/.env.local` with:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:4000/api
+```
+
+Share the spreadsheet and Drive folders with the service-account email. The API
+health check is available at
+[http://localhost:4000/api/health](http://localhost:4000/api/health).
+
+`pnpm dev` starts both apps: the website at
+[http://localhost:3000](http://localhost:3000) and the API at
+[http://localhost:4000](http://localhost:4000). The web app requests archive
+data from the API on the server, so its `NEXT_PUBLIC_API_URL` must be set in
+the web app's environment and point to the API's `/api` base path.
+
+For production, deploy the Express API as a separate service, set its required
+environment variables there, and set `NEXT_PUBLIC_API_URL` in the web
+deployment to the API's externally reachable `/api` URL. For a production
+build, run:
 
 ```sh
 pnpm build
 pnpm start
 ```
 
-Keep secrets in an untracked local environment file and in the deployment environment. Never commit credentials, tokens, or private key files. Add the required environment variable names and setup instructions here when the Google integration is implemented; do not place secret values in documentation.
+Keep secrets in an untracked local environment file and in the deployment
+environment. Never commit credentials, tokens, or private key files.
 
 ## Team work areas
 
