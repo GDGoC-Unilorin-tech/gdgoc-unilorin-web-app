@@ -1,8 +1,8 @@
-import { Router } from "express";
+import { Router, type Router as ExpressRouter } from "express";
 import { entryRoutes } from "./entry.routes.js";
 import { authRoutes } from "./auth.routes.js";
 
-export const routes = Router();
+export const routes: ExpressRouter = Router();
 
 routes.get("/health", (_req, res) => {
   res.json({ status: "ok" });

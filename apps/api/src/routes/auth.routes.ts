@@ -1,8 +1,8 @@
-import { Router } from "express";
-import rateLimit from "express-rate-limit";
+import { Router, type Router as ExpressRouter } from "express";
+import { rateLimit } from "express-rate-limit";
 import { login } from "../controllers/auth.controller.js";
 
-export const authRoutes = Router();
+export const authRoutes: ExpressRouter = Router();
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,

@@ -19,6 +19,7 @@
 
 # production
 /build
+/apps/api/dist/
 
 # misc
 .DS_Store
@@ -40,3 +41,4 @@ yarn-error.log*
 next-env.d.ts
 config.bat
 .env*
+!.env.example

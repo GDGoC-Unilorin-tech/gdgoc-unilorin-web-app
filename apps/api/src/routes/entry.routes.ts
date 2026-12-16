@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type Router as ExpressRouter } from "express";
 import {
   create,
   getOne,
@@ -12,7 +12,7 @@ import { requireAdmin } from "../middleware/requireAdmin.js";
 import { validateBody } from "../middleware/validate.js";
 import { entryInputSchema, entryPatchSchema } from "../types/entry.js";
 
-export const entryRoutes = Router();
+export const entryRoutes: ExpressRouter = Router();
 
 entryRoutes.get("/", list);
 entryRoutes.get("/:id", getOne);

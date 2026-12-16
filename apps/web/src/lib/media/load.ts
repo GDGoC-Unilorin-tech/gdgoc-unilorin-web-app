@@ -15,12 +15,22 @@ export type ArchiveMedia = {
 
 const REQUEST_TIMEOUT_MS = 8000;
 
+class ApiResponseError extends Error {
+  constructor(
+    readonly status: number,
+    url: string,
+  ) {
+    super(`${status} from ${url}`);
+    this.name = "ApiResponseError";
+  }
+}
+
 async function getJson<T>(url: string): Promise<T> {
   const response = await fetch(url, {
     headers: { Accept: "application/json" },
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
-  if (!response.ok) throw new Error(`${response.status} from ${url}`);
+  if (!response.ok) throw new ApiResponseError(response.status, url);
   return (await response.json()) as T;
 }
 
@@ -51,8 +61,14 @@ export async function loadArchiveMedia(): Promise<ArchiveMedia> {
             `${baseUrl}/entries/${encodeURIComponent(entry.id)}/media`,
           );
           return toMediaItems(entry, files);
-        } catch {
-          return { images: [], videos: [] };
+        } catch (error) {
+          if (
+            error instanceof ApiResponseError &&
+            (error.status === 404 || error.status === 422)
+          ) {
+            return { images: [], videos: [] };
+          }
+          throw error;
         }
       }),
     );
