@@ -11,3 +11,5 @@ app.use(express.json());
 app.use("/api", routes);
 app.use(notFound);
 app.use(errorHandler);
+
+export default app;
