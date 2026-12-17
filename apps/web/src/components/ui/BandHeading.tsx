@@ -11,7 +11,7 @@ export function BandHeading({
 }: BandHeadingProps) {
   return (
     <header
-      className={`relative z-20 py-7 ${className}`}
+      className={`theme-light-card relative z-20 py-7 ${className}`}
       style={{ backgroundColor: background }}
     >
       <Container>

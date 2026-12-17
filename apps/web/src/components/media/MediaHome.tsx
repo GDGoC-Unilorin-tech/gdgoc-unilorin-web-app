@@ -12,9 +12,10 @@ import {
 } from "../../data/mediaHome";
 import { mediaRoutes } from "../../lib/media/routes";
 import { Container } from "../ui/Container";
+import { HeroBand } from "./HeroBand";
 
 const darkPill =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-google-blue";
+  "media-home-pill inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-google-blue";
 
 const sectionTitle =
   "font-heading text-3xl font-bold tracking-tight text-ink sm:text-4xl";
@@ -63,7 +64,7 @@ function FormatArt({ format }: { format: MediaFormat }) {
         />
       )}
       {format.art === "video" && (
-        <span className="absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-google-yellow text-ink">
+        <span className="theme-light-card absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-google-yellow text-ink">
           ▶
         </span>
       )}
@@ -84,7 +85,7 @@ export function MediaHome() {
           moments, archived.
           <br />
           Every{" "}
-          <i className="bg-google-yellow px-1.5 font-serif font-normal">
+          <i className="theme-light-card bg-google-yellow px-1.5 font-serif font-normal">
             story
           </i>
           , kept{" "}
@@ -107,28 +108,7 @@ export function MediaHome() {
         </Link>
       </Container>
 
-      {/* Photo band; the two white ovals give it the curved top and bottom. */}
-      <div className="relative mt-9 h-[260px] overflow-hidden sm:h-[420px]">
-        <div className="flex h-full gap-1.5">
-          {heroBandPhotos.map((item, index) => (
-            <div
-              key={item.src}
-              className={`relative h-full flex-1 ${index === 2 ? "hidden sm:block" : ""}`}
-            >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                priority
-                sizes="(min-width: 640px) 34vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
-        <div className="absolute -left-[20%] -top-[80px] h-[130px] w-[140%] rounded-[50%] bg-white sm:-top-[130px] sm:h-[220px]" />
-        <div className="absolute -bottom-[80px] -left-[20%] h-[130px] w-[140%] rounded-[50%] bg-white sm:-bottom-[130px] sm:h-[220px]" />
-      </div>
+      <HeroBand photos={heroBandPhotos} />
 
       <section className="bg-[#F3F4F6] py-14 sm:py-16">
         <Container className="text-center">
@@ -209,7 +189,7 @@ export function MediaHome() {
         </Container>
       </section>
 
-      <section className="bg-google-yellow py-14 sm:py-16">
+      <section className="theme-light-card bg-google-yellow py-14 sm:py-16">
         <Container>
           <h2 className={sectionTitle}>Workshops</h2>
           <p className={`${sectionLead} !text-ink`}>

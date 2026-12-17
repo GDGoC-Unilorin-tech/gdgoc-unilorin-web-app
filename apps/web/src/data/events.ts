@@ -118,12 +118,6 @@ export const eventsData: Omit<EventsSectionProps, "id" | "className"> = {
             },
           ],
         },
-      ],
-    },
-    {
-      id: "upcoming",
-      label: "Upcoming events",
-      events: [
         {
           id: "builders-jam",
           title: "Builders Jam",
@@ -137,6 +131,24 @@ export const eventsData: Omit<EventsSectionProps, "id" | "className"> = {
           dateTime: "2026-12-12",
           href: "https://gdg.community.dev/events/details/google-gdg-on-campus-university-of-ilorin-ilorin-nigeria-presents-builders-jam-launch-your-ai-powered-portfolio/",
           linkLabel: "View event",
+        },
+      ],
+    },
+    {
+      id: "upcoming",
+      label: "Upcoming events",
+      events: [
+        {
+          id: "meet-and-greet-2026",
+          title: "Meet & Greet 2026",
+          description:
+            "Games, gist, laughter, and unexpected connections. Beyond the screens.",
+          cover: {
+            src: "/images/events/meetandgreet.jpeg",
+            alt: "Meet & Greet 2026 event flyer with event details",
+          },
+          date: "December 18, 2026",
+          dateTime: "2026-12-18",
         },
       ],
       emptyLabel: "Under construction",

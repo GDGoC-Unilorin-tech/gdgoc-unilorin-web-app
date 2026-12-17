@@ -62,7 +62,7 @@ export function CommunityImpact({
       ref={ref}
       id={id}
       aria-labelledby={`${id}-eyebrow ${id}-heading`}
-      className={`relative overflow-x-clip bg-[#F9AB00] pt-16 pb-16 sm:pt-24 sm:pb-[88px] ${className}`}
+      className={`theme-light-card relative overflow-x-clip bg-[#F9AB00] pt-16 pb-16 sm:pt-24 sm:pb-[88px] ${className}`}
       style={{ backgroundColor: background }}
     >
       <ShapeDefs />

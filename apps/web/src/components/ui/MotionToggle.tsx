@@ -19,7 +19,7 @@ export function MotionToggle({
       aria-label={label}
       aria-pressed={paused}
       onClick={onToggle}
-      className={`grid h-10 w-10 place-items-center rounded-full border border-[rgba(17,17,17,0.25)] bg-white text-ink transition-colors hover:bg-[#F1F3F4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
+      className={`theme-dark-card grid h-10 w-10 place-items-center rounded-full border border-[rgba(17,17,17,0.25)] bg-white text-ink transition-colors hover:bg-[#F1F3F4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
     >
       <Icon aria-hidden="true" focusable={false} size={16} />
     </button>

@@ -10,7 +10,7 @@ export function EyebrowPill({
 }: EyebrowPillProps) {
   return (
     <div
-      className={`inline-flex h-9 items-center gap-[10px] rounded-full border border-[rgba(17,17,17,0.15)] bg-white py-0 pr-4 pl-3 ${className}`}
+      className={`theme-dark-card inline-flex h-9 items-center gap-[10px] rounded-full border border-[rgba(17,17,17,0.15)] bg-white py-0 pr-4 pl-3 ${className}`}
     >
       {showDots ? (
         <span aria-hidden="true" className="flex items-center gap-1">

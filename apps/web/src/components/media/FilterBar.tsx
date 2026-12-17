@@ -35,7 +35,7 @@ function ChipGroup({
               aria-current={chip.active ? "true" : undefined}
               className={`block rounded-full border px-4 py-1.5 text-sm text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-google-blue ${
                 chip.active
-                  ? "border-google-yellow bg-google-yellow"
+                  ? "theme-light-card border-google-yellow bg-google-yellow"
                   : "border-ink hover:bg-black/5"
               }`}
             >

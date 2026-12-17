@@ -72,7 +72,7 @@ export function CommunityVoices({
       ref={ref}
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`relative overflow-x-clip bg-amber pt-14 pb-12 sm:pt-[72px] sm:pb-16 ${className}`}
+      className={`theme-light-card relative overflow-x-clip bg-amber pt-14 pb-12 sm:pt-[72px] sm:pb-16 ${className}`}
       style={{ backgroundColor: background }}
     >
       <h2

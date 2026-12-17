@@ -35,7 +35,7 @@ export function VideoGrid({ items }: { items: VideoItem[] }) {
                 )}
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-3 right-3 flex size-10 items-center justify-center rounded-full bg-google-yellow text-ink"
+                  className="theme-light-card absolute bottom-3 right-3 flex size-10 items-center justify-center rounded-full bg-google-yellow text-ink"
                 >
                   <Play size={16} fill="currentColor" />
                 </span>

@@ -9,19 +9,18 @@ const listCache = new TtlCache<Entry[]>(env.cacheTtlSeconds * 1000);
 // Column order in the sheet. Row 1 must hold these headers, in this order.
 const COLUMNS = [
   "id",
+  "timestamp",
   "title",
   "date",
   "year",
   "category",
   "description",
-  "driveFolderUrl",
+  "folderLink",
   "tags",
   "featured",
-  "createdAt",
-  "updatedAt",
 ] as const;
 
-const LAST_COLUMN = "K";
+const LAST_COLUMN = "J";
 
 function range(tab: string, a1: string): string {
   return `'${tab}'!${a1}`;
@@ -29,27 +28,29 @@ function range(tab: string, a1: string): string {
 
 function rowToEntry(row: string[]): Entry {
   const cell = (i: number) => row[i] ?? "";
+  const timestamp = cell(1);
   return {
     id: cell(0),
-    title: cell(1),
-    date: cell(2),
-    year: Number(cell(3)),
-    category: cell(4) as Entry["category"],
-    description: cell(5),
-    driveFolderUrl: cell(6),
-    tags: cell(7)
+    title: cell(2),
+    date: cell(3),
+    year: Number(cell(4)),
+    category: cell(5) as Entry["category"],
+    description: cell(6),
+    driveFolderUrl: cell(7),
+    tags: cell(8)
       .split(",")
       .map((t) => t.trim())
       .filter(Boolean),
-    featured: cell(8).toUpperCase() === "TRUE",
-    createdAt: cell(9),
-    updatedAt: cell(10),
+    featured: cell(9).toUpperCase() === "TRUE",
+    createdAt: timestamp,
+    updatedAt: timestamp,
   };
 }
 
 function entryToRow(e: Entry): string[] {
   return [
     e.id,
+    e.updatedAt,
     e.title,
     e.date,
     String(e.year),
@@ -58,8 +59,6 @@ function entryToRow(e: Entry): string[] {
     e.driveFolderUrl,
     e.tags.join(","),
     e.featured ? "TRUE" : "FALSE",
-    e.createdAt,
-    e.updatedAt,
   ];
 }
 

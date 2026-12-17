@@ -67,7 +67,7 @@ export function TechTracks({
               title={title}
               highlight={highlight}
               description={description}
-              highlightColor="#111111"
+              highlightColor="var(--primary-text)"
               descriptionAlign="center"
             />
           </div>
