@@ -56,6 +56,7 @@ html.dark [class~="text-ink/90"] {
   color: var(--primary-text);
 }
 
+html.dark .text-neutral-600,
 html.dark .text-neutral-700,
 html.dark [class~="text-[#3C4043]"],
 html.dark [class~="text-[#5F6368]"],
@@ -97,6 +98,26 @@ html.dark .media-home-pill:hover {
   background-color: #ffffff;
 }
 
+html.dark .media-section:nth-of-type(odd) {
+  background-color: #16191e;
+}
+
+html.dark .media-section:nth-of-type(even) {
+  background-color: #14161a;
+}
+
+html.dark .media-panel {
+  background-color: var(--surface-background);
+}
+
+html.dark .media-outline {
+  border-color: var(--surface-border);
+}
+
+html.dark .media-outline:hover {
+  background-color: rgba(241, 243, 244, 0.1);
+}
+
 @keyframes media-band-scroll {
   from {
     transform: translateX(0);
@@ -108,6 +129,84 @@ html.dark .media-home-pill:hover {
 
 .media-band-track {
   animation: media-band-scroll 96s linear infinite;
+}
+
+.media-skeleton,
+.media-shimmer {
+  --skeleton-base: #e8eaed;
+  --skeleton-shine: #f6f7f8;
+  background-color: var(--skeleton-base);
+}
+
+html.dark .media-skeleton,
+html.dark .media-shimmer {
+  --skeleton-base: #24282e;
+  --skeleton-shine: #343a42;
+}
+
+@keyframes media-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.media-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    var(--skeleton-shine) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: media-shimmer 1.5s linear infinite;
+}
+
+.media-photo {
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 500ms ease-out,
+    transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.media-photo.is-loaded {
+  opacity: 1;
+  transform: none;
+}
+
+.media-download {
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.media-download:hover {
+  transform: scale(1.1);
+}
+
+/* With a mouse, the download button appears on hover. Touch always shows it. */
+@media (hover: hover) {
+  .group:hover .media-photo-zoom.is-loaded {
+    transform: scale(1.05);
+  }
+
+  .media-download {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .group:hover .media-download,
+  .group:focus-within .media-download {
+    opacity: 1;
+    transform: none;
+  }
+
+  .group:hover .media-download:hover {
+    transform: scale(1.1);
+  }
 }
 
 p {

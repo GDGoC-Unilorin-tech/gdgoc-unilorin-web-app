@@ -463,7 +463,15 @@ export interface ThumbnailStripProps {
 export interface LightboxProps {
   open: boolean;
   title: string;
-  images: { src: string; alt: string }[];
+  images: {
+    src: string;
+    alt: string;
+    /** Real size, so the photo's space is right before it loads. */
+    width?: number;
+    height?: number;
+    /** Shows a download button for this photo. */
+    downloadUrl?: string;
+  }[];
   startIndex?: number;
   onClose: () => void;
 }
