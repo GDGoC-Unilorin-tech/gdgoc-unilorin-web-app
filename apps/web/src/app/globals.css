@@ -79,6 +79,15 @@ html.dark .theme-light-card [class*="text-ink/"] {
   color: #111111;
 }
 
+html.dark .theme-light-card * {
+  color: #111111;
+}
+
+html.dark .theme-light-card .theme-dark-card,
+html.dark .theme-light-card .theme-dark-card * {
+  color: #f1f3f4;
+}
+
 p {
   font-family: var(--font-ibm-plex-mono), monospace;
 }

@@ -2,6 +2,7 @@ import { DecorShape } from "../ui/DecorShape";
 import { Icon } from "../ui/Icon";
 import { ShapedPhoto } from "../ui/ShapedPhoto";
 import type { ImpactVisualProps } from "../../types";
+import { shapePolygons } from "../../data/shapes";
 
 export function ImpactVisual(props: ImpactVisualProps) {
   const { shape, tone, echo = true, className = "" } = props;
@@ -25,7 +26,8 @@ export function ImpactVisual(props: ImpactVisualProps) {
                 width: photoSize,
                 height: photoSize,
                 backgroundColor: tone.main,
-                clipPath: `url(#shape-${shape})`,
+                clipPath: `polygon(${shapePolygons[shape]})`,
+                transition: "clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1)",
                 transform:
                   "translate(calc(-50% - 10 * var(--cu)), calc(-50% + 10 * var(--cu))) rotate(6deg)",
               }}

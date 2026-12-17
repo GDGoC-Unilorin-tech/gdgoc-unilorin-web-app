@@ -63,7 +63,7 @@ function FormatArt({ format }: { format: MediaFormat }) {
         />
       )}
       {format.art === "video" && (
-        <span className="absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-google-yellow text-ink">
+        <span className="theme-light-card absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-google-yellow text-ink">
           ▶
         </span>
       )}
@@ -84,7 +84,7 @@ export function MediaHome() {
           moments, archived.
           <br />
           Every{" "}
-          <i className="bg-google-yellow px-1.5 font-serif font-normal">
+          <i className="theme-light-card bg-google-yellow px-1.5 font-serif font-normal">
             story
           </i>
           , kept{" "}
@@ -209,7 +209,7 @@ export function MediaHome() {
         </Container>
       </section>
 
-      <section className="bg-google-yellow py-14 sm:py-16">
+      <section className="theme-light-card bg-google-yellow py-14 sm:py-16">
         <Container>
           <h2 className={sectionTitle}>Workshops</h2>
           <p className={`${sectionLead} !text-ink`}>

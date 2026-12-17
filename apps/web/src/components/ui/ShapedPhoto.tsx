@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ShapedPhotoProps } from "../../types";
+import { shapePolygons } from "../../data/shapes";
 
 export function ShapedPhoto({
   shape,
@@ -27,8 +28,9 @@ export function ShapedPhoto({
         decoding="async"
         className="block h-full w-full object-cover"
         style={{
-          clipPath: `url(#shape-${shape})`,
+          clipPath: `polygon(${shapePolygons[shape]})`,
           objectPosition,
+          transition: "clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       />
     </div>

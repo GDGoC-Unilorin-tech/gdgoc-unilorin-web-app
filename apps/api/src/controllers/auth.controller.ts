@@ -5,7 +5,10 @@ import { env } from "../config/env.js";
 import { AppError, zodFields } from "../lib/errors.js";
 import { signAdminToken } from "../lib/token.js";
 
-const loginSchema = z.object({ password: z.string().min(1) });
+const loginSchema = z.object({
+  email: z.email(),
+  password: z.string().min(1),
+});
 
 function sha256(value: string): Buffer {
   return createHash("sha256").update(value).digest();
@@ -21,11 +24,22 @@ export async function login(req: Request, res: Response) {
       zodFields(parsed.error),
     );
   }
+  const expectedEmail = env.auth.adminEmail;
   const expected = env.auth.adminPassword;
+  if (!expectedEmail) throw new Error("ADMIN_EMAIL is not set");
   if (!expected) throw new Error("ADMIN_PASSWORD is not set");
 
+  const emailOk =
+    parsed.data.email.trim().toLowerCase() ===
+    expectedEmail.trim().toLowerCase();
   const ok = timingSafeEqual(sha256(parsed.data.password), sha256(expected));
-  if (!ok) throw new AppError(401, "INVALID_CREDENTIALS", "Incorrect password");
+  if (!emailOk || !ok) {
+    throw new AppError(
+      401,
+      "INVALID_CREDENTIALS",
+      "Incorrect email or password",
+    );
+  }
 
   res.json({
     token: await signAdminToken(),

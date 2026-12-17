@@ -17,7 +17,7 @@ export function ImpactCard(props: ImpactCardProps) {
 
   return (
     <article
-      className={`flex w-full flex-col bg-white ${className}`}
+      className={`theme-dark-card flex w-full flex-col bg-white ${className}`}
       style={{
         height: "calc(540 * var(--cu))",
         borderRadius: "calc(30 * var(--cu))",
