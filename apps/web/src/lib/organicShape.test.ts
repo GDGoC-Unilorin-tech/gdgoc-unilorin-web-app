@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shapePaths, shapePolygons, shapeSpecs } from "../data/shapes";
+import { shapePaths, shapeSpecs } from "../data/shapes";
 import { organicPath } from "./organicShape";
 
 describe("organicPath", () => {
@@ -31,14 +31,5 @@ describe("organicPath", () => {
 
   it("rejects sample counts that cannot form a closed shape", () => {
     expect(() => organicPath(shapeSpecs.bloom, 2)).toThrow(RangeError);
-  });
-
-  it("generates equally sampled polygons for smooth shape transitions", () => {
-    const polygons = Object.values(shapePolygons);
-
-    expect(polygons).toHaveLength(Object.keys(shapeSpecs).length);
-    for (const polygon of polygons) {
-      expect(polygon.split(", ")).toHaveLength(160);
-    }
   });
 });

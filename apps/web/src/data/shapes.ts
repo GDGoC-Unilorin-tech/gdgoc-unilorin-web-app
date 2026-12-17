@@ -44,12 +44,3 @@ export const shapeSpecs: Record<ShapeName, ShapeSpec> = {
 export const shapePaths = Object.fromEntries(
   Object.entries(shapeSpecs).map(([name, spec]) => [name, organicPath(spec)]),
 ) as Record<ShapeName, string>;
-
-export const shapePolygons = Object.fromEntries(
-  Object.entries(shapePaths).map(([name, path]) => {
-    const points = [...path.matchAll(/[ML]\s(-?\d+\.\d+)\s(-?\d+\.\d+)/g)].map(
-      ([, x, y]) => `${Number(x) * 100}% ${Number(y) * 100}%`,
-    );
-    return [name, points.join(", ")];
-  }),
-) as Record<ShapeName, string>;

@@ -17,6 +17,17 @@ export const heroBandPhotos: MediaPhoto[] = [
   },
   { src: gdgPhoto(12), alt: "Students working together at computers" },
   { src: gdgPhoto(1), alt: "Students filling the auditorium at Careerfest" },
+  { src: gdgPhoto(2), alt: "A speaker addressing students at a GDGOC event" },
+  { src: gdgPhoto(4), alt: "An auditorium prepared for a community event" },
+  {
+    src: gdgPhoto(6),
+    alt: "A mentor helping students during a learning activity",
+  },
+  { src: gdgPhoto(10), alt: "Two community members at an event" },
+  {
+    src: gdgPhoto(11),
+    alt: "Two community members smiling together at an event",
+  },
 ];
 
 export const momentPhotos: MediaPhoto[] = [

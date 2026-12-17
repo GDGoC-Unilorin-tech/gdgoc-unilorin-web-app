@@ -6,6 +6,7 @@ import { CarouselControls } from "../ui/CarouselControls";
 import { Container } from "../ui/Container";
 import { DisplayHeading } from "../ui/DisplayHeading";
 import { FanCarousel } from "../ui/FanCarousel";
+import { ShapeDefs } from "../ui/ShapeDefs";
 import { useInView } from "../../hooks/useInView";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import type { CommunityImpactProps } from "../../types";
@@ -36,7 +37,6 @@ export function CommunityImpact({
   const activeIndex = stats.length ? mod(position, stats.length) : 0;
   const activeItem = stats[activeIndex];
   const activeLabel = activeItem ? sentenceCase(activeItem.label) : "";
-  const slotShapes = [stats[0]?.shape, stats[1]?.shape, stats[2]?.shape];
 
   useEffect(() => {
     if (stats.length < 2) return;
@@ -65,6 +65,7 @@ export function CommunityImpact({
       className={`theme-light-card relative overflow-x-clip bg-[#F9AB00] pt-16 pb-16 sm:pt-24 sm:pb-[88px] ${className}`}
       style={{ backgroundColor: background }}
     >
+      <ShapeDefs />
       <Container>
         <div style={revealStyle()}>
           <DisplayHeading
@@ -89,20 +90,9 @@ export function CommunityImpact({
           getSlideLabel={(item, index, total) =>
             `${index + 1} of ${total}: ${sentenceCase(item.label)}`
           }
-          renderItem={(item, context) => {
-            const slotIndex =
-              context.offset < 0 ? 0 : context.offset > 0 ? 2 : 1;
-            const shape = slotShapes[slotIndex] ?? item.shape;
-
-            return (
-              <ImpactCard
-                {...item}
-                shape={shape}
-                index={context.index}
-                total={context.total}
-              />
-            );
-          }}
+          renderItem={(item, context) => (
+            <ImpactCard {...item} index={context.index} total={context.total} />
+          )}
         />
       </div>
 
