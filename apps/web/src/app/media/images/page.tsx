@@ -16,7 +16,7 @@ export default async function ImagesPage() {
     <MediaPage
       kind="images"
       title="Images"
-      description="Every photo, by year and programme. Tap a filter to try it."
+      description="Every photo, by year and programme. Open one to see it large, or download it."
       basePath={mediaRoutes.images}
       items={media.images}
       unavailable={media.source === "error"}

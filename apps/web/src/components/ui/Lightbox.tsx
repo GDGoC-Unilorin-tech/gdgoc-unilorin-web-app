@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
@@ -8,6 +8,13 @@ import type { LightboxProps } from "../../types";
 
 function getWrappedIndex(index: number, length: number): number {
   return length > 0 ? ((index % length) + length) % length : 0;
+}
+
+// Google refuses Drive photos requested with this site's address attached.
+function preload(src: string) {
+  const image = new Image();
+  image.referrerPolicy = "no-referrer";
+  image.src = src;
 }
 
 export function Lightbox({
@@ -45,8 +52,8 @@ export function Lightbox({
     const previousImage =
       images[getWrappedIndex(currentIndex - 1, images.length)];
 
-    if (nextImage) new Image().src = nextImage.src;
-    if (previousImage) new Image().src = previousImage.src;
+    if (nextImage) preload(nextImage.src);
+    if (previousImage) preload(previousImage.src);
   }, [open, currentIndex, images]);
 
   const moveBy = (offset: number) => {
@@ -109,14 +116,22 @@ export function Lightbox({
           <X aria-hidden="true" focusable={false} size={22} />
         </button>
         <div className="relative flex w-full items-center justify-center">
+          {currentImage && loadedSrc !== currentImage.src && (
+            <span
+              aria-hidden="true"
+              className="absolute size-10 animate-spin rounded-full border-4 border-white/25 border-t-white"
+            />
+          )}
           {currentImage && (
             <img
               key={currentImage.src}
+              referrerPolicy="no-referrer"
               src={currentImage.src}
               alt={currentImage.alt}
-              width={742}
-              height={660}
+              width={currentImage.width ?? 742}
+              height={currentImage.height ?? 660}
               onLoad={() => setLoadedSrc(currentImage.src)}
+              onError={() => setLoadedSrc(currentImage.src)}
               className={`block h-auto w-full rounded-2xl object-contain ${
                 prefersReducedMotion
                   ? "opacity-100"
@@ -174,10 +189,22 @@ export function Lightbox({
           <h2 className="font-heading text-base font-normal text-white">
             {title}
           </h2>
-          <p className="shrink-0 font-mono text-xs text-white/80">
-            {String(currentIndex + 1).padStart(2, "0")} /{" "}
-            {String(images.length).padStart(2, "0")}
-          </p>
+          <div className="flex shrink-0 items-center gap-4">
+            <p className="font-mono text-xs text-white/80">
+              {String(currentIndex + 1).padStart(2, "0")} /{" "}
+              {String(images.length).padStart(2, "0")}
+            </p>
+            {currentImage?.downloadUrl && (
+              <a
+                href={currentImage.downloadUrl}
+                download
+                className="theme-light-card inline-flex min-h-11 items-center gap-2 rounded-full bg-google-yellow px-5 text-sm font-medium text-ink transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <Download aria-hidden="true" size={16} />
+                Download
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </dialog>

@@ -19,9 +19,11 @@ type MediaBase = {
 export type ImageItem = MediaBase & {
   kind: "image";
   alt: string;
-  /** Unknown for files from the API; the photo then keeps its own shape. */
+  /** Missing when Drive does not know it; the photo is then cropped to 4:3. */
   width?: number;
   height?: number;
+  /** Saves the original file instead of opening it. */
+  downloadUrl?: string;
 };
 
 export type VideoItem = MediaBase & {

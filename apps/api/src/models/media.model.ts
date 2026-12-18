@@ -14,7 +14,24 @@ export type MediaFile = {
   viewUrl: string;
   previewUrl: string;
   thumbnailUrl: string;
+  /** Pixel size as displayed. Null when Drive does not know it. */
+  width: number | null;
+  height: number | null;
 };
+
+type Dimensions = Pick<MediaFile, "width" | "height">;
+
+// Drive reports the size before rotation, so a quarter turn swaps the sides.
+function dimensionsOf(
+  meta: { width?: number | null; height?: number | null } | null | undefined,
+  quarterTurns = 0,
+): Dimensions {
+  const width = meta?.width ?? null;
+  const height = meta?.height ?? null;
+  return quarterTurns % 2 === 0
+    ? { width, height }
+    : { width: height, height: width };
+}
 
 function kindOf(mime: string): MediaKind {
   if (mime.startsWith("image/")) return "image";
@@ -54,7 +71,7 @@ export async function listFolderFiles(folderId: string): Promise<MediaFile[]> {
     const res = await drive.files.list({
       q: `'${folderId}' in parents and trashed = false`,
       fields:
-        "nextPageToken, files(id,name,mimeType,size,modifiedTime,webViewLink)",
+        "nextPageToken, files(id,name,mimeType,size,modifiedTime,webViewLink,imageMediaMetadata(width,height,rotation),videoMediaMetadata(width,height))",
       pageSize: 200,
       orderBy: "name",
       supportsAllDrives: true,
@@ -74,6 +91,12 @@ export async function listFolderFiles(folderId: string): Promise<MediaFile[]> {
         viewUrl: f.webViewLink ?? `https://drive.google.com/file/d/${id}/view`,
         previewUrl: `https://drive.google.com/file/d/${id}/preview`,
         thumbnailUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w400`,
+        ...(f.imageMediaMetadata
+          ? dimensionsOf(
+              f.imageMediaMetadata,
+              f.imageMediaMetadata.rotation ?? 0,
+            )
+          : dimensionsOf(f.videoMediaMetadata)),
       });
     }
     pageToken = res.data.nextPageToken ?? undefined;

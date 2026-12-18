@@ -36,7 +36,7 @@ function ChipGroup({
               className={`block rounded-full border px-4 py-1.5 text-sm text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-google-blue ${
                 chip.active
                   ? "theme-light-card border-google-yellow bg-google-yellow"
-                  : "border-ink hover:bg-black/5"
+                  : "media-outline border-ink hover:bg-black/5"
               }`}
             >
               {chip.label}
