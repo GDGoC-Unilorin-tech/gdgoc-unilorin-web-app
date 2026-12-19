@@ -15,7 +15,8 @@ app.use(
   cors({
     origin(origin, callback) {
       // Requests with no Origin header (PowerShell, curl, server-to-server) pass through
-      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      if (!origin || allowedOrigins.includes(origin))
+        return callback(null, true);
       callback(null, false); // browser will block it
     },
     credentials: true,
