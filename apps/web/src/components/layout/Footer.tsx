@@ -44,7 +44,7 @@ export function Footer({
         />
         <FitWordmark
           text={wordmark}
-          widthRatio={0.92}
+          widthRatio={0.82}
           fontFamily={wordmarkFont}
           className="mt-8 min-[640px]:mt-12"
         />
