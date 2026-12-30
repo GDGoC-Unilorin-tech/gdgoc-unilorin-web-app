@@ -67,7 +67,7 @@ export function TeamSection({
             />
           )}
         />
-        <EdgeFade color="black" />
+        <EdgeFade color="white" className="team-edge-fade" />
         <div className="pointer-events-none absolute inset-x-0 bottom-4 z-30">
           <Container className="!px-4">
             <div className="flex justify-end">

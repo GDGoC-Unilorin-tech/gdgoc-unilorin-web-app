@@ -40,6 +40,10 @@ html.dark .bg-white {
   background-color: var(--surface-background);
 }
 
+html.dark .team-edge-fade {
+  display: none;
+}
+
 html.dark .bg-blush,
 html.dark .bg-cream,
 html.dark [class~="bg-[#E8EAED]"] {
