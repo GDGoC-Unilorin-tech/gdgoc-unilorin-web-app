@@ -49,7 +49,9 @@ export function MediaPage({
                   href={tab.href}
                   aria-current={active ? "page" : undefined}
                   className={`block rounded-full px-5 py-1.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-google-blue ${
-                    active ? "bg-ink text-white" : "text-ink hover:bg-black/5"
+                    active
+                      ? "media-home-pill bg-ink text-white"
+                      : "text-ink hover:bg-black/5"
                   }`}
                 >
                   {tab.label}
@@ -61,7 +63,7 @@ export function MediaPage({
       </nav>
 
       {browser.items.length === 0 ? (
-        <div className="rounded-2xl bg-neutral-100 px-6 py-12 text-center">
+        <div className="media-panel rounded-2xl bg-neutral-100 px-6 py-12 text-center">
           <p className="font-heading font-bold text-ink">
             {unavailable
               ? `${title} could not be loaded right now.`

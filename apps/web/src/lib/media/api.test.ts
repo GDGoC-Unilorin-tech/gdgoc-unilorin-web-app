@@ -98,7 +98,9 @@ describe("toMediaItems", () => {
       alt: "DevFest 2025: photo 01",
       src: "https://drive.google.com/thumbnail?id=file-1&sz=w800",
       fullSrc: "https://drive.google.com/thumbnail?id=file-1&sz=w1600",
+      downloadUrl: "https://drive.google.com/uc?export=download&id=file-1",
     });
+    expect(images[0].width).toBeUndefined();
     expect(videos[0]).toMatchObject({
       id: "file-2",
       title: "recap",
@@ -106,5 +108,15 @@ describe("toMediaItems", () => {
       href: "https://drive.google.com/file/d/file-1/view",
     });
     expect(videos[0].durationSeconds).toBeUndefined();
+  });
+
+  it("keeps a photo's size only when both sides are known", () => {
+    const { images } = toMediaItems(entry, [
+      file({ width: 4000, height: 6000 }),
+      file({ id: "file-2", width: 4000, height: null }),
+    ]);
+
+    expect(images[0]).toMatchObject({ width: 4000, height: 6000 });
+    expect(images[1].width).toBeUndefined();
   });
 });

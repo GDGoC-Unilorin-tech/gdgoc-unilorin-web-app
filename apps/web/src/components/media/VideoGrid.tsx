@@ -26,6 +26,7 @@ export function VideoGrid({ items }: { items: VideoItem[] }) {
                   alt=""
                   tone={index}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  zoom
                 />
                 {item.durationSeconds !== undefined && (
                   <span className="absolute right-3 top-3 rounded-full bg-white px-2.5 py-0.5 font-mono text-xs text-ink">
@@ -35,7 +36,7 @@ export function VideoGrid({ items }: { items: VideoItem[] }) {
                 )}
                 <span
                   aria-hidden="true"
-                  className="theme-light-card absolute bottom-3 right-3 flex size-10 items-center justify-center rounded-full bg-google-yellow text-ink"
+                  className="theme-light-card absolute bottom-3 right-3 flex size-10 items-center transition-transform duration-300 group-hover:scale-110 justify-center rounded-full bg-google-yellow text-ink"
                 >
                   <Play size={16} fill="currentColor" />
                 </span>

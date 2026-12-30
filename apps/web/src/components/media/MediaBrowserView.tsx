@@ -43,7 +43,7 @@ export function MediaBrowserView(
 
       <div className="mt-8">
         {count === 0 ? (
-          <div className="rounded-2xl bg-neutral-100 px-6 py-12 text-center">
+          <div className="media-panel rounded-2xl bg-neutral-100 px-6 py-12 text-center">
             <p className="font-heading font-bold text-ink">
               No {noun.many} match these filters.
             </p>
@@ -51,7 +51,7 @@ export function MediaBrowserView(
               href={basePath}
               replace
               scroll={false}
-              className="mt-4 inline-block rounded-full bg-ink px-5 py-2 text-sm font-medium text-white"
+              className="media-home-pill mt-4 inline-block rounded-full bg-ink px-5 py-2 text-sm font-medium text-white"
             >
               Clear filters
             </Link>

@@ -24,6 +24,9 @@ export type ApiMediaFile = {
   viewUrl: string;
   previewUrl: string;
   thumbnailUrl: string;
+  /** Pixel size. Missing from API versions that do not send it yet. */
+  width?: number | null;
+  height?: number | null;
 };
 
 /**
@@ -47,6 +50,11 @@ export function resizeThumbnail(url: string, width: number): string {
   return /([?&]sz=)w\d+/.test(url)
     ? url.replace(/([?&]sz=)w\d+/, `$1w${width}`)
     : url;
+}
+
+/** Drive's address that saves a file at its original quality. */
+export function driveDownloadUrl(fileId: string): string {
+  return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
 }
 
 /** "opening-keynote_part 1.mp4" becomes "opening keynote part 1". */
@@ -84,6 +92,10 @@ export function toMediaItems(
         alt: `${entry.title}: ${base.title}`,
         src: resizeThumbnail(file.thumbnailUrl, 800),
         fullSrc: resizeThumbnail(file.thumbnailUrl, 1600),
+        downloadUrl: driveDownloadUrl(file.id),
+        ...(file.width && file.height
+          ? { width: file.width, height: file.height }
+          : {}),
       });
     } else if (file.kind === "video") {
       videos.push({
